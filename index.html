@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Valentine ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.slide {
+  min-height: 100vh;
+  display: none;
+  padding: 40px 20px;
+}
+
+.slide.active {
+  display: block;
+  animation: fade 1.2s ease;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+button {
+  margin-top: 25px;
+  padding: 14px 32px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 30px;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* Slider */
+.slider {
+  width: 300px;
+  max-width: 90%;
+  margin: 30px auto;
+}
+
+.slider img {
+  width: 100%;
+  border-radius: 20px;
+  display: none;
+}
+
+.slider img.active {
+  display: block;
+}
+
+/* Hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); }
+  to { transform: translateY(-120vh); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.music-controls {
+  margin-top: 20px;
+}
+
+.music-controls button {
+  margin: 8px;
+  background: white;
+  color: #ff4d6d;
+  font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Slide 1 -->
+<div class="slide active">
+  <h1>Happy Valentine’s Day ❤️</h1>
+  <p>
+    To my beautiful wife,<br>
+         LALITA LAMA 🐼 <br>
+    you are my today and all my tomorrows.
+  </p>
+  <button onclick="nextSlide()">Open My Heart 💌</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+  <h1>Our Moment💕</h1>
+
+  <div class="slider first-slider">
+    <img src="images/1.jpg" class="active">
+  </div>
+
+  <p>Every memory with you means everything to me<br>
+You are my smile, my peace, my forever.</p>
+  <button onclick="nextSlide()">One Last Thing 💖</button>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide">
+  <h1>Will You Be My Valentine? 🌹🤔</h1>
+  <button onclick="yes()">YES ❤️</button>
+  <button onclick="no()">NO 🙈</button>
+  <p id="answer"></p>
+  <button id="finalBtn" style="display:none;" onclick="nextSlide()">
+    See Something Special 💕
+  </button>
+</div>
+
+<!-- FINAL SLIDE -->
+<div class="slide">
+  <h1>Forever Us ❤️</h1>
+
+  <div class="slider last-slider">
+    <img src="images/6.jpg" class="active">
+    <img src="images/2.jpg">
+    <img src="images/7.jpg">
+    <img src="images/3.jpg">
+    <img src="images/8.jpg">
+    <img src="images/4.jpg">
+    <img src="images/9.jpg">
+    <img src="images/5.jpg">
+    <img src="images/10.jpg">
+    <img src="images/11.jpg">
+<img src="images/12.jpg">
+<img src="images/13.jpg">
+<img src="images/14.jpg">
+<img src="images/15.jpg">
+<img src="images/16.jpg">
+<img src="images/17.jpg">
+<img src="images/18.jpg">
+<img src="images/19.jpg">
+<img src="images/20.jpg">
+<img src="images/21.jpg">
+<img src="images/22.jpg">
+<img src="images/23.jpg">
+<img src="images/24.jpg">
+<img src="images/25.jpg">
+<img src="images/26.jpg">
+<img src="images/27.jpg">
+  </div>
+
+  <p>
+    No matter where life takes us,<br>
+    my heart will always choose you 💖
+  </p>
+
+  <!-- 🎵 Background Music -->
+  <audio id="finalMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+<div class="music-controls">
+  <button onclick="playMusic()">▶ Play</button>
+  <button onclick="pauseMusic()">⏸ Pause</button>
+</div>
+
+</div>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const finalMusic = document.getElementById("finalMusic");
+finalMusic.volume = 0.5;
+
+/* Slide Control */
+function nextSlide() {
+  slides[currentSlide].classList.remove('active');
+  currentSlide++;
+  slides[currentSlide].classList.add('active');
+
+  // Play music on final slide
+ if (currentSlide === 3) {
+  finalMusic.play();
+  startLastSlider();
+} else {
+    finalMusic.pause();
+    finalMusic.currentTime = 0;
+    stopLastSlider();
+  }
+}
+
+/* First slider */
+const firstImages = document.querySelectorAll('.first-slider img');
+let firstIndex = 0;
+
+setInterval(() => {
+  firstImages[firstIndex].classList.remove('active');
+  firstIndex = (firstIndex + 1) % firstImages.length;
+  firstImages[firstIndex].classList.add('active');
+}, 2500);
+
+/* Final slider */
+const lastImages = document.querySelectorAll('.last-slider img');
+let lastIndex = 0;
+let lastSliderInterval = null;
+
+function startLastSlider() {
+  if (lastSliderInterval) return; // prevent multiple intervals
+  lastSliderInterval = setInterval(() => {
+    lastImages[lastIndex].classList.remove('active');
+    lastIndex = (lastIndex + 1) % lastImages.length;
+    lastImages[lastIndex].classList.add('active');
+  }, 2200);
+}
+
+function stopLastSlider() {
+  clearInterval(lastSliderInterval);
+  lastSliderInterval = null;
+}
+
+/* Valentine buttons */
+function yes() {
+  document.getElementById("answer").innerHTML =
+    "Yayyy 😍 I love you forever ❤️";
+  document.getElementById("finalBtn").style.display = "inline-block";
+}
+
+function no() {
+  document.getElementById("answer").innerHTML =
+   "Nice try 😜 You’re stuck with me ❤️ Must choose yes 😛";
+  document.getElementById("finalBtn").style.display = "none";
+}
+
+/* Floating hearts */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 500);
+
+function playMusic() {
+  const music = document.getElementById("finalMusic");
+  music.play();
+  startLastSlider();
+}
+
+function pauseMusic() {
+  const music = document.getElementById("finalMusic");
+  music.pause();
+  stopLastSlider();
+}
+
+</script>
+
+</body>
+</html>
